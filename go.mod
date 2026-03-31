@@ -92,4 +92,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace github.com/NimoTech/NimoOS-Common => ../CasaOS-Common
+replace github.com/NimoTech/NimoOS-Common => ../NimoOS-Common

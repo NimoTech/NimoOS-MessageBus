@@ -12,13 +12,13 @@ import (
 )
 
 const (
-	messageBusConfigDirPath  = "/etc/casaos"
-	messageBusConfigFilePath = "/etc/casaos/message-bus.conf"
-	messageBusName           = "casaos-message-bus.service"
+	messageBusConfigDirPath  = "/etc/nimoos"
+	messageBusConfigFilePath = "/etc/nimoos/message-bus.conf"
+	messageBusName           = "nimoos-message-bus.service"
 	messageBusNameShort      = "message-bus"
 )
 
-//go:embedded ../../build/sysroot/etc/casaos/message-bus.conf.sample
+//go:embedded ../../build/sysroot/etc/nimoos/message-bus.conf.sample
 // var _messageBusConfigFileSample string
 
 var (

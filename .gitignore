@@ -24,4 +24,4 @@ dist/
 .idea
 .package-lock.json
 up.sh
-CasaOS-MessageBus
+NimoOS-MessageBus

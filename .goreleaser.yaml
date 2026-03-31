@@ -1,6 +1,6 @@
 # This is an example .goreleaser.yml file with some sensible defaults.
 # Make sure to check the documentation at https://goreleaser.com
-project_name: casaos-message-bus
+project_name: nimoos-message-bus
 before:
   hooks:
     - go generate
@@ -8,8 +8,8 @@ before:
     - go mod tidy
     - go test -race -v ./...
 builds:
-  - id: casaos-message-bus-amd64
-    binary: build/sysroot/usr/bin/casaos-message-bus
+  - id: nimoos-message-bus-amd64
+    binary: build/sysroot/usr/bin/nimoos-message-bus
     hooks:
       post:
         - upx --best --lzma -v --no-progress "{{ .Path }}"
@@ -29,8 +29,8 @@ builds:
       - linux
     goarch:
       - amd64
-  - id: casaos-message-bus-arm64
-    binary: build/sysroot/usr/bin/casaos-message-bus
+  - id: nimoos-message-bus-arm64
+    binary: build/sysroot/usr/bin/nimoos-message-bus
     # hooks:
     #   post:
     #     - upx --best --lzma -v --no-progress "{{ .Path }}"
@@ -50,8 +50,8 @@ builds:
       - linux
     goarch:
       - arm64
-  - id: casaos-message-bus-arm-7
-    binary: build/sysroot/usr/bin/casaos-message-bus
+  - id: nimoos-message-bus-arm-7
+    binary: build/sysroot/usr/bin/nimoos-message-bus
     hooks:
       post:
         - upx --best --lzma -v --no-progress "{{ .Path }}"
@@ -73,8 +73,8 @@ builds:
       - arm
     goarm:
       - "7"
-  - id: casaos-message-bus-riscv64
-    binary: build/sysroot/usr/bin/casaos-message-bus
+  - id: nimoos-message-bus-riscv64
+    binary: build/sysroot/usr/bin/nimoos-message-bus
     env:
       - CC=riscv64-linux-gnu-gcc
     ldflags:
@@ -91,8 +91,8 @@ builds:
       - linux
     goarch:
       - riscv64
-  - id: casaos-message-bus-migration-tool-amd64
-    binary: build/sysroot/usr/bin/casaos-message-bus-migration-tool
+  - id: nimoos-message-bus-migration-tool-amd64
+    binary: build/sysroot/usr/bin/nimoos-message-bus-migration-tool
     hooks:
       post:
         - upx --best --lzma -v --no-progress "{{ .Path }}"
@@ -113,8 +113,8 @@ builds:
       - linux
     goarch:
       - amd64
-  - id: casaos-message-bus-migration-tool-arm64
-    binary: build/sysroot/usr/bin/casaos-message-bus-migration-tool
+  - id: nimoos-message-bus-migration-tool-arm64
+    binary: build/sysroot/usr/bin/nimoos-message-bus-migration-tool
     # hooks:
     #   post:
     #     - upx --best --lzma -v --no-progress "{{ .Path }}"
@@ -135,8 +135,8 @@ builds:
       - linux
     goarch:
       - arm64
-  - id: casaos-message-bus-migration-tool-arm-7
-    binary: build/sysroot/usr/bin/casaos-message-bus-migration-tool
+  - id: nimoos-message-bus-migration-tool-arm-7
+    binary: build/sysroot/usr/bin/nimoos-message-bus-migration-tool
     hooks:
       post:
         - upx --best --lzma -v --no-progress "{{ .Path }}"
@@ -159,8 +159,8 @@ builds:
       - arm
     goarm:
       - "7"
-  - id: casaos-message-bus-migration-tool-riscv64
-    binary: build/sysroot/usr/bin/casaos-message-bus-migration-tool
+  - id: nimoos-message-bus-migration-tool-riscv64
+    binary: build/sysroot/usr/bin/nimoos-message-bus-migration-tool
     main: ./cmd/migration-tool
     env:
       - CC=riscv64-linux-gnu-gcc
@@ -181,22 +181,22 @@ builds:
 archives:
   - name_template: >-
       {{ .Os }}-{{- if eq .Arch "arm" }}arm-7{{- else }}{{ .Arch }}{{- end }}-{{ .ProjectName }}-v{{ .Version }}
-    id: casaos-message-bus
+    id: nimoos-message-bus
     builds:
-      - casaos-message-bus-amd64
-      - casaos-message-bus-arm64
-      - casaos-message-bus-arm-7
-      - casaos-message-bus-riscv64
+      - nimoos-message-bus-amd64
+      - nimoos-message-bus-arm64
+      - nimoos-message-bus-arm-7
+      - nimoos-message-bus-riscv64
     files:
       - build/**/*
   - name_template: >-
       {{ .Os }}-{{- if eq .Arch "arm" }}arm-7{{- else }}{{ .Arch }}{{- end }}-{{ .ProjectName }}-migration-tool-v{{ .Version }}
-    id: casaos-message-bus-migration-tool
+    id: nimoos-message-bus-migration-tool
     builds:
-      - casaos-message-bus-migration-tool-amd64
-      - casaos-message-bus-migration-tool-arm64
-      - casaos-message-bus-migration-tool-arm-7
-      - casaos-message-bus-migration-tool-riscv64
+      - nimoos-message-bus-migration-tool-amd64
+      - nimoos-message-bus-migration-tool-arm64
+      - nimoos-message-bus-migration-tool-arm-7
+      - nimoos-message-bus-migration-tool-riscv64
     files:
       - build/sysroot/etc/**/*
 checksum:
@@ -211,8 +211,8 @@ changelog:
       - "^test:"
 release:
   github:
-    owner: IceWhaleTech
-    name: CasaOS-MessageBus
+    owner: NimoTech
+    name: NimoOS-MessageBus
   draft: false
   prerelease: auto
   mode: replace

@@ -1,6 +1,6 @@
-# CasaOS-MessageBus 详解
+# NimoOS-MessageBus 详解
 
-CasaOS-MessageBus 是整个 CasaOS 的**事件总线**，负责微服务之间的异步通信，类似一个轻量级的内部消息中间件。
+NimoOS-MessageBus 是整个 NimoOS 的**事件总线**，负责微服务之间的异步通信，类似一个轻量级的内部消息中间件。
 
 ---
 
@@ -17,7 +17,7 @@ CasaOS-MessageBus 是整个 CasaOS 的**事件总线**，负责微服务之间�
 ## 目录结构
 
 ```
-CasaOS-MessageBus/
+NimoOS-MessageBus/
 ├── main.go          # 启动入口
 ├── model/           # 数据结构定义（EventType、Event、ActionType、Action 等）
 ├── service/         # 核心 pub/sub 逻辑
@@ -229,4 +229,4 @@ UI                       MessageBus                  服务B
 
 ## 一句话总结
 
-MessageBus 是 CasaOS 的神经中枢，所有服务通过它解耦通信，支持事件驱动架构，UI 和后端均可通过 WebSocket 或 Socket.IO 实时订阅消息。
+MessageBus 是 NimoOS 的神经中枢，所有服务通过它解耦通信，支持事件驱动架构，UI 和后端均可通过 WebSocket 或 Socket.IO 实时订阅消息。

@@ -8,10 +8,10 @@ permissions:
   contents: write
 jobs:
   call-workflow-passing-data:
-    uses: IceWhaleTech/github/.github/workflows/go_release.yml@main
+    uses: NimoTech/github/.github/workflows/go_release.yml@main
     with:
-      project-name: CasaOS-MessageBus
-      file-name: casaos-message-bus
+      project-name: NimoOS-MessageBus
+      file-name: nimoos-message-bus
     secrets:
       OSS_KEY_ID: ${{ secrets.OSS_KEY_ID }}
       OSS_KEY_SECRET: ${{ secrets.OSS_KEY_SECRET }}

@@ -1,0 +1,13 @@
+[Unit]
+After=nimoos-gateway.service
+Description=NimoOS Message Bus Service
+
+[Service]
+ExecStartPre=/usr/bin/nimoos-message-bus -v
+ExecStart=/usr/bin/nimoos-message-bus -c /etc/nimoos/message-bus.conf
+PIDFile=/var/run/nimoos/message-bus.pid
+Restart=always
+Type=notify
+
+[Install]
+WantedBy=multi-user.target

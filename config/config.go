@@ -1,5 +1,5 @@
 package config
 
 const (
-	MessageBusConfigFilePath = "/etc/casaos/message-bus.conf"
+	MessageBusConfigFilePath = "/etc/nimoos/message-bus.conf"
 )
