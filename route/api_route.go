@@ -1,8 +1,8 @@
 package route
 
 import (
-	"github.com/IceWhaleTech/CasaOS-MessageBus/codegen"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/service"
+	"github.com/NimoTech/NimoOS-MessageBus/codegen"
+	"github.com/NimoTech/NimoOS-MessageBus/service"
 	jsoniter "github.com/json-iterator/go"
 )
 

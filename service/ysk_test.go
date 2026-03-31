@@ -4,10 +4,10 @@ import (
 	"context"
 	"testing"
 
-	"github.com/IceWhaleTech/CasaOS-MessageBus/pkg/ysk"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/repository"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/service"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/utils"
+	"github.com/NimoTech/NimoOS-MessageBus/pkg/ysk"
+	"github.com/NimoTech/NimoOS-MessageBus/repository"
+	"github.com/NimoTech/NimoOS-MessageBus/service"
+	"github.com/NimoTech/NimoOS-MessageBus/utils"
 	"gotest.tools/assert"
 )
 

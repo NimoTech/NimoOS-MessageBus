@@ -3,9 +3,9 @@ package out
 import (
 	"time"
 
-	"github.com/IceWhaleTech/CasaOS-Common/utils"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/codegen"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/model"
+	"github.com/NimoTech/NimoOS-Common/utils"
+	"github.com/NimoTech/NimoOS-MessageBus/codegen"
+	"github.com/NimoTech/NimoOS-MessageBus/model"
 )
 
 func ActionAdapter(action model.Action) codegen.Action {

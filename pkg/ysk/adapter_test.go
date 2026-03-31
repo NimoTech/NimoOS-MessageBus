@@ -5,8 +5,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/IceWhaleTech/CasaOS-MessageBus/codegen"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/pkg/ysk"
+	"github.com/NimoTech/NimoOS-MessageBus/codegen"
+	"github.com/NimoTech/NimoOS-MessageBus/pkg/ysk"
 	"gotest.tools/assert"
 )
 

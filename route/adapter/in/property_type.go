@@ -1,8 +1,8 @@
 package in
 
 import (
-	"github.com/IceWhaleTech/CasaOS-MessageBus/codegen"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/model"
+	"github.com/NimoTech/NimoOS-MessageBus/codegen"
+	"github.com/NimoTech/NimoOS-MessageBus/model"
 )
 
 func PropertyTypeAdapter(propertyType codegen.PropertyType) model.PropertyType {

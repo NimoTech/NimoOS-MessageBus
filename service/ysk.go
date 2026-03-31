@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/IceWhaleTech/CasaOS-Common/utils/logger"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/common"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/model"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/pkg/ysk"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/repository"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/utils"
+	"github.com/NimoTech/NimoOS-Common/utils/logger"
+	"github.com/NimoTech/NimoOS-MessageBus/common"
+	"github.com/NimoTech/NimoOS-MessageBus/model"
+	"github.com/NimoTech/NimoOS-MessageBus/pkg/ysk"
+	"github.com/NimoTech/NimoOS-MessageBus/repository"
+	"github.com/NimoTech/NimoOS-MessageBus/utils"
 	"go.uber.org/zap"
 )
 

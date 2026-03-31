@@ -9,8 +9,8 @@ import (
 	"github.com/CorrectRoadH/go-socket.io/engineio/transport"
 	"github.com/CorrectRoadH/go-socket.io/engineio/transport/polling"
 	"github.com/CorrectRoadH/go-socket.io/engineio/transport/websocket"
-	"github.com/IceWhaleTech/CasaOS-Common/utils/logger"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/model"
+	"github.com/NimoTech/NimoOS-Common/utils/logger"
+	"github.com/NimoTech/NimoOS-MessageBus/model"
 	"go.uber.org/zap"
 )
 

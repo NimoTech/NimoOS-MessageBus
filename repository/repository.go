@@ -1,8 +1,8 @@
 package repository
 
 import (
-	"github.com/IceWhaleTech/CasaOS-MessageBus/model"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/pkg/ysk"
+	"github.com/NimoTech/NimoOS-MessageBus/model"
+	"github.com/NimoTech/NimoOS-MessageBus/pkg/ysk"
 )
 
 type Repository interface {

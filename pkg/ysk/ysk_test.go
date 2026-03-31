@@ -5,12 +5,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/IceWhaleTech/CasaOS-Common/utils/logger"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/model"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/pkg/ysk"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/repository"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/service"
-	"github.com/IceWhaleTech/CasaOS-MessageBus/utils"
+	"github.com/NimoTech/NimoOS-Common/utils/logger"
+	"github.com/NimoTech/NimoOS-MessageBus/model"
+	"github.com/NimoTech/NimoOS-MessageBus/pkg/ysk"
+	"github.com/NimoTech/NimoOS-MessageBus/repository"
+	"github.com/NimoTech/NimoOS-MessageBus/service"
+	"github.com/NimoTech/NimoOS-MessageBus/utils"
 	"gotest.tools/assert"
 )
 
