@@ -25,3 +25,4 @@ dist/
 .package-lock.json
 up.sh
 NimoOS-MessageBus
+nimoos-message-bus
