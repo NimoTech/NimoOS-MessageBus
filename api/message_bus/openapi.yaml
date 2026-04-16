@@ -12,7 +12,7 @@ info:
 
     NimoOS Message Bus accepts events and actions from various sources and delivers them to subscribers.
 
-    For issues and discussions, please visit the [GitHub repository](https://github.com/NimoTech/NimoOS) or join [our Discord](https://discord.gg/knqAbbBbeX).
+    For issues and discussions, please visit the [GitHub repository](https://github.com/NimoTech/NimoOS) or join [our Discord](https://discord.gg/8T8hd5GPZU).
 
 servers:
   - url: /v2/message_bus
