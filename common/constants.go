@@ -1,7 +1,7 @@
 package common
 
 const (
-	MessageBusVersion     = "0.4.4"
+	MessageBusVersion     = "1.9.0-alpha1"
 	MessageBusServiceName = "message-bus"
 
 	MessageBusSourceID      = "message-bus"
