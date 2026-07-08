@@ -8,11 +8,13 @@ import (
 	"strings"
 
 	"github.com/NimoTech/NimoOS-Common/external"
+	middleware "github.com/NimoTech/NimoOS-Common/middleware"
 	"github.com/NimoTech/NimoOS-Common/utils/jwt"
 	"github.com/NimoTech/NimoOS-MessageBus/codegen"
+	"github.com/NimoTech/NimoOS-MessageBus/common"
 	"github.com/NimoTech/NimoOS-MessageBus/config"
 	"github.com/NimoTech/NimoOS-MessageBus/service"
-	"github.com/deepmap/oapi-codegen/pkg/middleware"
+	oapi_middleware "github.com/deepmap/oapi-codegen/pkg/middleware"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/getkin/kin-openapi/openapi3filter"
 	"github.com/labstack/echo/v4"
@@ -37,8 +39,14 @@ func NewAPIRouter(swagger *openapi3.T, services *service.Services) (http.Handler
 	e.Use(echo_middleware.Recover())
 	e.Use(echo_middleware.Logger())
 
+	middleware.RegisterVersionRoute(e, "/v2/message_bus/version", "Message Bus", common.MessageBusVersion)
+
 	e.Use(echo_middleware.JWTWithConfig(echo_middleware.JWTConfig{
 		Skipper: func(c echo.Context) bool {
+			if c.Path() == "/v2/message_bus/version" {
+				return true
+			}
+
 			// skip when source is unix socket
 			if c.Request().Host == "unix" {
 				return true
@@ -71,7 +79,7 @@ func NewAPIRouter(swagger *openapi3.T, services *service.Services) (http.Handler
 		},
 	}))
 
-	e.Use(middleware.OapiRequestValidatorWithOptions(swagger, &middleware.Options{Options: openapi3filter.Options{AuthenticationFunc: openapi3filter.NoopAuthenticationFunc}}))
+	e.Use(oapi_middleware.OapiRequestValidatorWithOptions(swagger, &oapi_middleware.Options{Options: openapi3filter.Options{AuthenticationFunc: openapi3filter.NoopAuthenticationFunc}}))
 
 	apiPath, err := getAPIPath(getSwaggerURL(swagger))
 	if err != nil {
