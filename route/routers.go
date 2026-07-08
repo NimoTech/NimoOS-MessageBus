@@ -79,7 +79,10 @@ func NewAPIRouter(swagger *openapi3.T, services *service.Services) (http.Handler
 		},
 	}))
 
-	e.Use(oapi_middleware.OapiRequestValidatorWithOptions(swagger, &oapi_middleware.Options{Options: openapi3filter.Options{AuthenticationFunc: openapi3filter.NoopAuthenticationFunc}}))
+	e.Use(oapi_middleware.OapiRequestValidatorWithOptions(swagger, &oapi_middleware.Options{
+		Skipper: func(c echo.Context) bool { return c.Path() == "/v2/message_bus/version" },
+		Options: openapi3filter.Options{AuthenticationFunc: openapi3filter.NoopAuthenticationFunc},
+	}))
 
 	apiPath, err := getAPIPath(getSwaggerURL(swagger))
 	if err != nil {
