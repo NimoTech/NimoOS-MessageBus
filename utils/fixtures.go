@@ -39,7 +39,7 @@ var (
 					Text:  "Learn more",
 					MessageBus: ysk.YSKCardMessageBusAction{
 						Key:     "nimoos-ui/nimoos-ui:app:mircoapp_communicate",
-						Payload: `{"action":"open","peerType":"settings","name":"icewhale_settings","routerPath":"/storage"}`,
+						Payload: `{"action":"open","peerType":"settings","name":"nimoos_settings","routerPath":"/storage"}`,
 					},
 				},
 			},
@@ -66,7 +66,7 @@ var (
 					Text:  "Learn more",
 					MessageBus: ysk.YSKCardMessageBusAction{
 						Key:     "nimoos-ui/nimoos-ui:app:mircoapp_communicate",
-						Payload: `{"action":"open","peerType":"settings","name":"icewhale_settings","routerPath":"/network"}`,
+						Payload: `{"action":"open","peerType":"settings","name":"nimoos_settings","routerPath":"/network"}`,
 					},
 				},
 			},
@@ -93,7 +93,7 @@ var (
 					Text:  "Learn more",
 					MessageBus: ysk.YSKCardMessageBusAction{
 						Key:     "nimoos-ui:open_files",
-						Payload: `{"url": "/modules/icewhale_files/#"}`,
+						Payload: `{"url": "/modules/nimoos_files/#"}`,
 					},
 				},
 			},
@@ -158,7 +158,7 @@ var (
 					Text:  "Manage",
 					MessageBus: ysk.YSKCardMessageBusAction{
 						Key:     "nimoos-ui/nimoos-ui:app:mircoapp_communicate",
-						Payload: `{"action":"open","peerType":"settings","name":"icewhale_settings","routerPath":"/storage"}`,
+						Payload: `{"action":"open","peerType":"settings","name":"nimoos_settings","routerPath":"/storage"}`,
 					},
 				},
 			},
