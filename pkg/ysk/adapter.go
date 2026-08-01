@@ -20,7 +20,7 @@ const (
 )
 
 const (
-	FileIcon     YSKCardIcon = "/modules/icewhale_files/appicon.svg"
+	FileIcon     YSKCardIcon = "/modules/nimoos_files/appicon.svg"
 	DiskIcon     YSKCardIcon = "/src/assets/img/storage/disk.png"
 	ZimaIcon     YSKCardIcon = "/src/assets/img/zima.svg"
 	StorageIcon  YSKCardIcon = "/src/assets/img/storage/storage.svg"
