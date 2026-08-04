@@ -106,7 +106,7 @@ var (
 		RenderType: ysk.RenderTypeCardListNotice,
 		Content: ysk.YSKCardContent{
 			TitleIcon: ysk.AppStoreIcon,
-			TitleText: "有应用更新",
+			TitleText: "App updates available",
 			BodyList: []ysk.YSKCardListItem{
 				{
 					Icon:        "jellyfin logo",
@@ -123,7 +123,7 @@ var (
 				{
 					Side:  ysk.ActionPositionRight,
 					Style: "primary",
-					Text:  "更新所有",
+					Text:  "Update all",
 					MessageBus: ysk.YSKCardMessageBusAction{
 						Key:     "open:application:update",
 						Payload: "{'type':'all'}",

@@ -57,7 +57,7 @@ func (s *YSKService) DeleteYSKCard(ctx context.Context, id string) error {
 }
 
 func (s *YSKService) Start(init bool) {
-	// 判断数据库
+	// check whether onboarding has already run
 	if init {
 		// only run once
 		settings, err := (*s.repository).GetSettings(YSKOnboardingFinishedKey)
