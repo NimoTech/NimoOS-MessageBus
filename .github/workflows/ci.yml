@@ -20,55 +20,54 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # A single checkout is now enough. go.mod used to redirect
+      # github.com/NimoTech/NimoOS-Common to ../NimoOS-Common, so CI had to
+      # clone that sibling — with a token, because it was private. The
+      # dependency is an ordinary published module now, so there is no sibling
+      # to reproduce and no secret to hand out.
+      #
+      # That also makes this job build the same way an outside contributor's
+      # clone does. Nothing here has access to a local NimoOS-Common, so if
+      # go.mod ever names a version that does not exist or is too old, CI is
+      # where it surfaces.
       - name: Check out NimoOS-MessageBus
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          path: NimoOS-MessageBus
-
-      # go.mod redirects github.com/NimoTech/NimoOS-Common to
-      # ../NimoOS-Common and nothing is vendored, so a lone checkout of
-      # this repository cannot build. CI has to reproduce the sibling
-      # layout that a developer checkout has.
-      - name: Check out NimoOS-Common
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: NimoTech/NimoOS-Common
-          path: NimoOS-Common
-          # Only needed while these repositories are private. Once they are
-          # public the default job token suffices and this secret can go.
-          token: ${{ secrets.CI_SIBLING_TOKEN || github.token }}
 
       # Take the toolchain from go.mod so this workflow cannot drift from what
       # the module actually declares.
       - name: Set up Go
         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
-          go-version-file: NimoOS-MessageBus/go.mod
-          cache-dependency-path: NimoOS-MessageBus/go.sum
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
 
-      # codegen/ is gitignored, so a fresh clone has no generated API code
-      # and does not compile until this runs. Regenerating here also means a
-      # spec change that breaks codegen is caught in CI rather than on
-      # someone's machine a week later.
-      - name: Generate API code
-        working-directory: NimoOS-MessageBus
-        run: go generate ./...
+      # codegen/ is committed now, so the build no longer depends on running
+      # this first. It runs to catch the opposite problem: generated code that
+      # no longer matches the spec it came from, because someone edited the
+      # spec without regenerating or edited the generated file by hand.
+      #
+      # git diff --exit-code is the whole check — regenerate, and fail if
+      # anything changed.
+      - name: Check the generated API code is current
+        run: |
+          go generate ./...
+          if ! git diff --exit-code -- codegen/; then
+            echo "::error::codegen/ is out of date. Run 'go generate ./...' and commit the result."
+            exit 1
+          fi
 
       # Pure Go, matching NimoOS-Build/scripts/deploy.sh.
       - name: Build
-        working-directory: NimoOS-MessageBus
         env:
           CGO_ENABLED: "0"
         run: go build ./...
 
       - name: Vet
-        working-directory: NimoOS-MessageBus
         env:
           CGO_ENABLED: "0"
         run: go vet ./...
 
       - name: Test
-        working-directory: NimoOS-MessageBus
         env:
           CGO_ENABLED: "0"
         run: go test ./...

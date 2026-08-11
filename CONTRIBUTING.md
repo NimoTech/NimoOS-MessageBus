@@ -5,40 +5,43 @@ to subscribers over WebSocket and Socket.IO.
 
 ## Getting it to build
 
-A lone clone of this repository **will not build**. Two things are missing from
-it, both on purpose, and neither failure says so:
-
-```
-main.go:18:2: github.com/NimoTech/NimoOS-Common@v0.4.4-alpha2:
-              replacement directory ../NimoOS-Common does not exist
+```bash
+git clone https://github.com/NimoTech/NimoOS-MessageBus.git
+cd NimoOS-MessageBus
+CGO_ENABLED=0 go build ./...
 ```
 
-**1. It needs NimoOS-Common as a sibling.** `go.mod` redirects
-`github.com/NimoTech/NimoOS-Common` to `../NimoOS-Common`, so the version number
-next to it is decorative — the build always uses the checkout beside it, never a
-published module version. Clone both into the same parent directory:
+That is the whole thing. No sibling checkouts, no code generation step.
+
+It used to need both. `go.mod` carried
+`replace github.com/NimoTech/NimoOS-Common => ../NimoOS-Common`, so a lone
+clone stopped at `replacement directory ../NimoOS-Common does not exist`, and
+`codegen/` was gitignored, so the next error was `no required module provides
+package .../codegen`. NimoOS-Common is an ordinary published module now and the
+generated code is committed.
+
+### If you are also changing NimoOS-Common
+
+Building against a local checkout of it is a
+[Go workspace](https://go.dev/ref/mod#workspaces), not a `replace` directive.
+Put a `go.work` beside the two repositories:
 
 ```
 your-workspace/
+├── go.work            # go work init ./NimoOS-Common ./NimoOS-MessageBus
 ├── NimoOS-Common/
 └── NimoOS-MessageBus/
 ```
 
-**2. The generated API code is not committed.** `codegen/` is gitignored, so a
-fresh clone has no generated server or client and stops with
-`no required module provides package .../codegen`. Generate it first:
+Your local NimoOS-Common then takes effect immediately, with no tagging and no
+version bump. Do not commit `go.work` — it belongs to your machine, and CI
+deliberately runs without one so that it builds the same way a contributor's
+clone does.
 
-```bash
-git clone https://github.com/NimoTech/NimoOS-Common.git
-git clone https://github.com/NimoTech/NimoOS-MessageBus.git
-cd NimoOS-MessageBus
-go generate ./...          # must run before the first build
-CGO_ENABLED=0 go build ./...
-```
-
-This repository has to be generated **before** the other NimoOS services: several
-of them read `api/message_bus/openapi.yaml` from here during their own
-`go generate`.
+Once your NimoOS-Common change is merged and tagged, bump the `require` line
+here to the new version. Until you do, this repository's CI still builds
+against the published version and will fail on anything that needs the new
+code — which is the intended signal, not a problem to work around.
 
 ## Changing the API
 
@@ -64,7 +67,12 @@ git commit --amend -s --no-edit && git push --force-with-lease
 ## What CI checks
 
 `go build`, `go vet` and `go test` with `CGO_ENABLED=0` — this service is pure
-Go. CI runs `go generate` first, for the reason above.
+Go.
+
+It also re-runs `go generate` and fails if `codegen/` changes. That catches
+generated code which no longer matches the spec it came from, whether because
+the spec was edited without regenerating or because the generated file was
+edited by hand.
 
 ## Licence
 
