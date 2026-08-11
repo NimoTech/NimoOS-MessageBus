@@ -6,7 +6,7 @@ toolchain go1.22.5
 
 require (
 	github.com/CorrectRoadH/go-socket.io v1.8.0-rc.5
-	github.com/NimoTech/NimoOS-Common v0.4.4-alpha2
+	github.com/NimoTech/NimoOS-Common v1.9.4-alpha2
 	github.com/glebarez/sqlite v1.7.0
 	github.com/gobwas/ws v1.1.0
 	github.com/json-iterator/go v1.1.12
@@ -91,5 +91,3 @@ require (
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
-
-replace github.com/NimoTech/NimoOS-Common => ../NimoOS-Common
